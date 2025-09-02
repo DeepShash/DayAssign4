@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Personal Portfolio (Enhanced)</title>
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --card: #f7f7f7;
+      --accent: #0066cc;
+      --muted: #666666;
+      --success: #1a9a52;
+    }
+    [data-theme="dark"]{
+      --bg: #0f1114;
+      --text: #e6eef6;
+      --card: #111318;
+      --accent: #56a6ff;
+      --muted: #98a0ad;
+      --success: #33cc77;
+    }
+
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial; margin:0; padding:0;background:var(--bg);color:var(--text);line-height:1.5}
+    .container{max-width:1000px;margin:28px auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand h1{margin:0;font-size:1.25rem}
+    nav a{margin-left:12px;text-decoration:none;color:var(--text);font-weight:600}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(10,10,10,0.03)}
+
+    /* Hero */
+    .hero{display:flex;gap:20px;align-items:center;padding:18px;margin-top:18px}
+    .greeting{font-size:1.5rem;font-weight:700}
+    .theme-toggle{padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;background:transparent}
+
+    /* About + skills */
+    .skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .skill{margin-bottom:12px}
+    .skill .bar{height:14px;background:rgba(0,0,0,0.06);border-radius:8px;overflow:hidden}
+    .skill .fill{height:100%;width:0%;border-radius:8px;background:linear-gradient(90deg,var(--accent),#3bd3ff);transition:width 0.6s ease}
+    .skill-label{display:flex;justify-content:space-between;font-size:0.9rem;color:var(--muted);margin-bottom:6px}
+
+    /* Contact form */
+    form{display:grid;gap:12px}
+    label{font-weight:600}
+    input[type=text], input[type=email], textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:transparent;color:var(--text)}
+    .error{color:#d9534f;font-size:0.9rem}
+    .success{color:var(--success);font-weight:700}
+
+    
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <header>
+      <div class="brand">
+        <h1>Deepthi A P — Portfolio</h1>
+      </div>
+      <div>
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="card hero" id="home">
+      <div>
+        <div class="greeting" id="greeting">Welcome!</div>
+        <p style="color:var(--muted);margin-top:8px">I'm a frontend developer building clean and interactive web experiences.</p>
+        <div style="margin-top:12px">
+          <button class="theme-toggle" id="themeToggle">Toggle theme</button>
+        </div>
+      </div>
+     </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:18px">
+      <div class="card">
+        <h2>About Me</h2>
+        <p style="color:var(--muted)">Short bio — a passionate and curious learner who enjoys creating clean, responsive, and interactive web experiences. 
+I have strong skills in HTML, CSS, and JavaScript, and I’m constantly exploring new tools and frameworks to improve my craft..</p>
+         <h3 style="margin-top:14px">Skills</h3>
+        <div class="skills" id="skills">
+          <div>
+            <div class="skill">
+              <div class="skill-label"><span>HTML</span><span id="htmlVal">90%</span></div>
+              <div class="bar"><div class="fill" data-percent="90"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-label"><span>CSS</span><span id="cssVal">70%</span></div>
+              <div class="bar"><div class="fill" data-percent="70"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-label"><span>JavaScript</span><span id="jsVal">50%</span></div>
+              <div class="bar"><div class="fill" data-percent="50"></div></div>
+            </div>
+          </div>
+            <div class="skill">
+              <div class="skill-label"><span>Accessibility</span><span id="accVal">75%</span></div>
+              <div class="bar"><div class="fill" data-percent="75"></div></div>
+            </div>
+          </div>
+        </div> 
+      </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:18px">
+      <div class="card">
+        <h2>Contact</h2>
+        <form id="contactForm" novalidate>
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name">
+            <div class="error" id="nameError"></div>
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com">
+            <div class="error" id="emailError"></div>
+          </div>
+
+          <div>
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="1234567890">
+            <div class="error" id="phoneError"></div>
+          </div>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Say hi"></textarea>
+            <div class="error" id="messageError"></div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn">Send</button>
+            <span id="formResult" aria-live="polite" style="margin-left:12px"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+    </div>
+
+  <script>
+    // THEME: remember preference in localStorage
+    (function(){
+      const root = document.documentElement;
+      const page = document.getElementById('page');
+      const stored = localStorage.getItem('theme');
+      if(stored === 'dark') document.documentElement.setAttribute('data-theme','dark');
+
+      document.getElementById('themeToggle').addEventListener('click', ()=>{
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        if(next === 'dark') document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', next);
+      });
+    })();
+
+    // DYNAMIC GREETING
+    (function(){
+      const g = document.getElementById('greeting');
+      const now = new Date();
+      const h = now.getHours();
+      let text = 'Welcome!';
+      if(h>=5 && h<12) text = 'Good Morning';
+      else if(h>=12 && h<17) text = 'Good Afternoon';
+      else text = 'Good Evening';
+      g.textContent = text + ' — I\'m Deepthi.\n';
+    })();
+
+    // SKILLS: animate fills when in view
+    (function(){
+      const fills = document.querySelectorAll('.fill');
+      function animate(){
+        fills.forEach(f => {
+          const percent = parseInt(f.getAttribute('data-percent'),10) || 0;
+          // animate fill to percent
+          requestAnimationFrame(()=> f.style.width = percent + '%');
+        });
+      }
+      // If IntersectionObserver supported, animate when section visible
+      const about = document.getElementById('about');
+      if('IntersectionObserver' in window){
+        const obs = new IntersectionObserver(entries=>{
+          entries.forEach(e=>{ if(e.isIntersecting){ animate(); obs.disconnect(); } });
+        },{threshold:0.2});
+        obs.observe(about);
+      } else {
+        animate();
+      }
+    })();
+
+    // CONTACT FORM: validation, no reload
+    (function(){
+      const form = document.getElementById('contactForm');
+      const nameEl = document.getElementById('name');
+      const emailEl = document.getElementById('email');
+      const phoneEl = document.getElementById('phone');
+      const messageEl = document.getElementById('message');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const phoneError = document.getElementById('phoneError');
+      const messageError = document.getElementById('messageError');
+      const result = document.getElementById('formResult');
+
+      function clearErrors(){ nameError.textContent=''; emailError.textContent=''; phoneError.textContent=''; messageError.textContent=''; result.textContent=''; }
+
+      function isNumeric(str){ return /^\d+$/.test(str); }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        clearErrors();
+        let valid = true;
+        if(!nameEl.value.trim()){ nameError.textContent = 'Name is required.'; valid = false; }
+        if(!emailEl.value.trim()){ emailError.textContent = 'Email is required.'; valid = false; }
+        else if(!emailEl.value.includes('@')){ emailError.textContent = 'Email must contain "@".'; valid = false; }
+        if(!phoneEl.value.trim()){ phoneError.textContent = 'Phone is required.'; valid = false; }
+        else if(!isNumeric(phoneEl.value.trim())){ phoneError.textContent = 'Phone must contain numbers only.'; valid = false; }
+        if(!messageEl.value.trim()){ messageError.textContent = 'Please write a message.'; valid = false; }
+
+        if(!valid) return;
+
+        // Simulate successful submission (no page reload)
+        result.textContent = 'Form Submitted Successfully';
+        result.className = 'success';
+
+        // Optionally reset the form after a short delay
+        setTimeout(()=>{ form.reset(); }, 900);
+      });
+
+    })();
+  </script>
+</body>
+</html>
